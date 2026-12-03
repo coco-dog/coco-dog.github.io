@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>给你</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="hero-frame" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="kicker" id="hero-kicker"></p>
+    <p class="hero-to" id="hero-to"></p>
+    <h1 class="hero-title" id="hero-title"></h1>
+    <p class="hero-sub" id="hero-sub"></p>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">
+    <span></span>
+  </div>
+</header>
+
+<main class="timeline" id="timeline">
+  <div class="line" aria-hidden="true"></div>
+  <div class="line-progress" id="line-progress" aria-hidden="true"></div>
+</main>
+
+<section class="ending" id="ending">
+  <div class="ending-card">
+    <p class="kicker" id="end-kicker"></p>
+    <h2 class="ending-title" id="end-title"></h2>
+    <p class="ending-text" id="end-text"></p>
+    <p class="ending-sign" id="end-sign"></p>
+    <p class="ending-days" id="end-days"></p>
+  </div>
+</section>
+
+<footer class="foot">
+  <span id="foot-mark"></span>
+</footer>
+
+<button class="audio-btn" id="audio-btn" type="button" aria-label="播放背景音乐" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path class="icon-note" d="M9 18V6l10-2v11" />
+    <circle class="icon-note" cx="7" cy="18" r="2.6" />
+    <circle class="icon-note" cx="17" cy="15" r="2.6" />
+    <path class="icon-pause" d="M9 6h2v12H9zM15 6h2v12h-2z" />
+    <path class="icon-play" d="M9 6l10 6-10 6z" />
+  </svg>
+</button>
+<audio id="audio" loop preload="none"></audio>
+
+<div class="lightbox" id="lightbox" hidden>
+  <img alt="">
+</div>
+
+<script src="content.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
