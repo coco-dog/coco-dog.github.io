@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>云端漫游 · Cloud Glide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <div class="hud">
+    <div class="badge score-badge"><span class="star-ico">✦</span><span id="score">0</span></div>
+    <div class="badge dist-badge"><span id="dist">0</span> m</div>
+  </div>
+
+  <div class="controls">
+    <button id="btn-sound" title="声音">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6.5 9H3.5v6h3L11 19V5Z"/><path id="sound-wave" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path id="sound-mute" d="M16 9.5l4 5M20 9.5l-4 5"/>
+      </svg>
+    </button>
+    <button id="btn-pause" title="暂停">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M9 6v12M15 6v12"/>
+      </svg>
+    </button>
+    <button id="btn-restart" title="重新开始">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12a7 7 0 1 1-2.6-5.4"/><path d="M19 4.5V9h-4.5"/>
+      </svg>
+    </button>
+    <button id="btn-full" title="全屏">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="intro" class="overlay">
+    <div class="card">
+      <h1>云端漫游</h1>
+      <p class="sub">Cloud Glide · 飞越四季</p>
+      <div class="keys">
+        <span class="key">←</span><span class="key">→</span><i>转向</i>
+        <span class="key">W</span><i>加速</i>
+        <span class="key">S</span><i>减速</i>
+        <span class="key">空格</span><i>暂停</i>
+      </div>
+      <p class="start" id="start-hint">点击或按任意键起飞</p>
+    </div>
+  </div>
+
+  <div id="paused" class="overlay hidden">
+    <div class="card small">
+      <h2>已暂停</h2>
+      <p class="start">按空格或点击继续</p>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

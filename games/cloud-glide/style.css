@@ -1,0 +1,75 @@
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#e6ecf1}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{position:fixed;inset:0}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+
+.hud{position:absolute;left:22px;top:18px;display:flex;gap:9px;align-items:center;user-select:none;pointer-events:none}
+.badge{
+  display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.62);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-radius:999px;padding:7px 14px;
+  font-size:13px;font-weight:600;letter-spacing:.04em;color:#5d6f79;
+  box-shadow:0 6px 20px rgba(96,116,130,.13),0 1px 0 rgba(255,255,255,.7) inset;
+}
+.star-ico{color:#e8ae55;font-size:14px;line-height:1}
+.dist-badge{font-weight:500;color:#7a8b94}
+#dist{font-variant-numeric:tabular-nums}
+
+.controls{
+  position:absolute;right:20px;bottom:18px;display:flex;gap:2px;
+  background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-radius:999px;padding:5px;
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 8px 24px rgba(96,116,130,.18),0 1px 0 rgba(255,255,255,.9) inset;
+}
+.controls button{
+  width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:#5f7480;
+  display:grid;place-items:center;cursor:pointer;transition:background .18s,color .18s,transform .18s;
+}
+.controls button:hover{background:rgba(255,255,255,.95);color:#40525c}
+.controls button:active{transform:scale(.92)}
+.controls button.off{color:#b3c0c8}
+
+.overlay{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:radial-gradient(120% 90% at 50% 40%,rgba(255,255,255,.12),rgba(214,227,236,.42));
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  transition:opacity .7s ease,visibility .7s;
+  cursor:pointer;
+}
+.overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.card{
+  text-align:center;padding:34px 46px 30px;border-radius:26px;
+  background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:0 24px 60px rgba(90,112,128,.18),0 1px 0 rgba(255,255,255,.9) inset;
+  border:1px solid rgba(255,255,255,.7);
+  animation:rise .8s cubic-bezier(.2,.8,.3,1) both;
+}
+.card.small{padding:26px 40px}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+h1{font-size:30px;font-weight:600;letter-spacing:.16em;color:#4c5f6a;margin-bottom:6px;text-indent:.16em}
+h2{font-size:20px;font-weight:600;letter-spacing:.14em;color:#4c5f6a;margin-bottom:8px}
+.sub{font-size:12px;letter-spacing:.18em;color:#93a4ad;margin-bottom:24px;text-transform:uppercase}
+.keys{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#7d8f99}
+.keys i{font-style:normal;margin-right:8px}
+.key{
+  display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;
+  border-radius:8px;background:rgba(255,255,255,.9);color:#63757f;
+  box-shadow:0 2px 0 rgba(140,160,172,.22),0 0 0 1px rgba(150,168,180,.14) inset;
+  font-size:12px;font-weight:600;
+}
+.start{margin-top:22px;font-size:12.5px;letter-spacing:.1em;color:#93a4ad;animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+
+@media (max-width:520px){
+  .keys{display:none}
+  .hud{left:14px;top:14px}
+  .controls{right:12px;bottom:14px}
+  .card{padding:26px 26px 24px;margin:0 16px}
+  h1{font-size:24px}
+  .sub{margin-bottom:18px}
+}

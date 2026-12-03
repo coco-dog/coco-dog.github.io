@@ -4,6 +4,50 @@
   
   
   <entry>
+    <title>云端漫游：纯 Canvas 做的俯视角飞行小游戏</title>
+    <link href="/2026/12/03/cloud-glide/"/>
+    <url>/2026/12/03/cloud-glide/</url>
+    
+    <content type="html"><![CDATA[<h2 id="云端漫游">云端漫游</h2>
+<p>看到一小段动画：一架小飞机掠过雪原、农田，镜头一直跟着它往前推，云影从地面上滑过去。那种"什么都不用做、只是往前飞"的感觉很好，就照着做了一个可以真的玩的版本——俯视视角，无限延伸的手绘地图，四种地貌循环出现，沿途还能捡到金色星光。</p>
+
+<div style="position:relative;width:100%;padding-top:62.5%;border-radius:14px;overflow:hidden;background:#e9eff4;box-shadow:0 14px 36px rgba(62,84,98,.20)">
+  <iframe src="/games/cloud-glide/" title="云端漫游 Cloud Glide" allowfullscreen loading="lazy"
+    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe>
+</div>
+
+<p style="text-align:center;margin-top:1.2em">
+  <a href="/games/cloud-glide/" target="_blank" rel="noopener"
+     style="display:inline-block;padding:.55em 1.5em;border-radius:999px;background:#3f6236;color:#fff;text-decoration:none;font-size:.94em;letter-spacing:.04em">全屏游玩 ↗</a>
+</p>
+
+<p class="note note-info">手机上直接左右拖动屏幕就能转向，不需要键盘。</p>
+
+<h2 id="玩法">玩法</h2>
+<ul>
+<li><code>←</code> <code>→</code> 或 <code>A</code> <code>D</code>：左右转向，飞机会跟着倾斜</li>
+<li><code>W</code> / <code>S</code>：加速 / 减速</li>
+<li><code>空格</code> 暂停　<code>R</code> 重新开始　<code>M</code> 声音　<code>F</code> 全屏</li>
+<li>飞过金色星光就能收集，左上角计分，右上角是已经飞了多远</li>
+</ul>
+
+<h2 id="怎么做的">怎么做的</h2>
+<p>只有三个文件（<code>index.html</code>、<code>style.css</code>、<code>game.js</code>），不到 60&nbsp;KB，没有一张图片素材——松树、房子、雪人、河流、云朵全是 Canvas&nbsp;2D 现画的。</p>
+<ul>
+<li><strong>地形分带</strong>：世界沿飞行方向按 2200px 切成一个个"带"，每带随机挑一种地貌，带与带之间留 520px 过渡区，地面颜色和物件透明度同时渐变。所以从雪原飞进农田是"融雪"，不是硬切一条线。</li>
+<li><strong>确定性随机</strong>：每带的装饰用品号做随机种子生成，飞回去还是同一片树林；离开视线的带会被回收，内存不会一直涨。</li>
+<li><strong>河流与道路</strong>：不能逐带画，否则接缝处必然错位。改成按飞行坐标算一条连续的带状多边形，用纵向渐变填充上色；遇到本来就没有河的雪原，把宽度渐变到 0，河就自然消失在雪里了。</li>
+<li><strong>分层</strong>：地面渐变 → 地表色斑与田地 → 河路 → 树木房屋 → 环境粒子 → 云 → 飞机 → 前景云 → 暗角与颗粒，最后一层噪点让画面有点纸的感觉。</li>
+<li><strong>小飞机</strong>：俯视剪影，后掠翼 + 贝塞尔机身 + 红机头 + 旋转桨叶模糊。浅色地面上一定要有描边，不然整架飞机会"消失"——这是调试里改得最多的一处。</li>
+</ul>
+
+<h2 id="文件">文件</h2>
+<p>游戏在 <a href="/games/cloud-glide/">/games/cloud-glide/</a>，单独打开也能全屏玩。想改的话：<code>game.js</code> 里的 <code>BIOMES</code> 数组控制四种地貌的配色，<code>BAND_LEN</code> 控制每种地貌有多长，<code>targetSpeed</code> 控制飞行速度。</p>
+<p>后面如果再折腾，比较自然的方向是：更多收集物（礼物、铃铛）、昼夜变化，以及"限时飞多远"的挑战模式。</p>
+]]></content>
+  </entry>
+  
+  <entry>
     <title>JWT快速入门</title>
     <link href="/2021/12/16/JWT%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/"/>
     <url>/2021/12/16/JWT%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/</url>
