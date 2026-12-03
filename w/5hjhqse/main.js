@@ -51,7 +51,7 @@
       p.textContent = m.place;
       meta.appendChild(p);
     }
-    sec.appendChild(meta);
+    if (meta.childNodes.length) sec.appendChild(meta);
 
     if (m.title) {
       var h = document.createElement('h2');
@@ -132,7 +132,8 @@
       var box = img.parentElement.getBoundingClientRect();
       if (box.bottom < -80 || box.top > vh + 80) continue;
       var ratio = (box.top + box.height / 2 - vh / 2) / vh;
-      img.style.transform = 'translate3d(0,' + (ratio * -17).toFixed(2) + 'px,0) scale(1.12)';
+      var amp = Math.min(17, box.height * 0.045);
+      img.style.transform = 'translate3d(0,' + (ratio * -amp).toFixed(2) + 'px,0) scale(1.12)';
     }
   }
 
@@ -160,6 +161,27 @@
     if (n >= 0) txt('end-days', '这是我们在一起的第 ' + (n + 1) + ' 天');
   }
   days();
+
+  /* ---------- 农历生日 ---------- */
+  function birthdayLine() {
+    var list = D.birthdayDates || [];
+    if (!list.length) return;
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    for (var i = 0; i < list.length; i++) {
+      var d = new Date(String(list[i]).replace(/\./g, '-') + 'T00:00:00');
+      if (isNaN(d.getTime())) continue;
+      var diff = Math.round((d - today) / 86400000);
+      if (diff < 0) continue;
+
+      var label = D.lunarLabel || '二月初二';
+      if (diff === 0) txt('end-bday', '今天，农历' + label);
+      else txt('end-bday', '离农历' + label + '，还有 ' + diff + ' 天');
+      return;
+    }
+  }
+  birthdayLine();
 
   /* ---------- 撒花 ---------- */
   var burstDone = false;

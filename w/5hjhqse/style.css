@@ -262,10 +262,7 @@ body::before{
   display:block;
   width:100%;
   height:auto;
-  aspect-ratio:4/5;
-  object-fit:cover;
   transform:scale(1.12);
-  will-change:transform;
   cursor:zoom-in;
   background:#e9e1d4;
 }
@@ -336,9 +333,18 @@ body::before{
   color:var(--ink-faint);
 }
 
+.ending-bday:empty{display:none}
+
+.ending-bday{
+  margin-top:30px;
+  font-size:12px;
+  letter-spacing:.16em;
+  color:var(--ink-faint);
+}
+
 .ending-days{
-  margin-top:34px;
-  padding-top:22px;
+  margin-top:28px;
+  padding-top:20px;
   border-top:1px solid rgba(44,39,35,.1);
   font-size:12px;
   letter-spacing:.16em;
@@ -418,8 +424,7 @@ body::before{
   .moment{padding:64px 0 34px}
   .dot{top:71px}
   .text{font-size:16px;line-height:2.1}
-  .photo{margin-top:34px}
-  .photo img{aspect-ratio:3/2}
+  .photo{margin-top:34px;max-width:560px}
   .ending{padding:30px 30px 90px}
   .ending-card{padding:68px 56px 60px}
   .audio-btn{right:26px;bottom:26px}
